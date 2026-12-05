@@ -1,9 +1,7 @@
 # TCL MN24DW1 – Modbus RTU / TCP Register Map & Integration
 Since I couldn't find any official documentation for the BMS interface on my TCL MN24DW1 air conditioning unit, I teamed up with my best friend Gemini for a protocol analysis and reverse-engineering session. By changing settings via the wired remote control and monitoring the bus traffic, we identified several useful registers and observed how their values behave.
 
-Below is the resulting Modbus register map and observations for the TCL MN24DW1 HVAC unit.
-
-Disclaimer: No guarantee is given for the accuracy or completeness of this information — use at your own risk.
+**Disclaimer: This register map was determined experimentally via bus observation on a **TCL MN24DW1** unit. No guarantee is given for the accuracy or completeness of this information. Use write commands (`0x06` / `0x10`) at your own risk and verify register behavior on your specific firmware revision.**
 
 This documentation covers serial communication parameters, register scaling formulas, the complete discovered register table with field observations, and integration notes for **Tasmota Modbus TCP Bridge** and home automation systems (such as **OpenHAB** or **Home Assistant**).
 
@@ -125,4 +123,3 @@ Rule1 1
 ```
 
 
-This register map was determined experimentally via bus observation on a **TCL MN24DW1** unit. Use write commands (`0x06` / `0x10`) at your own risk and verify register behavior on your specific firmware revision.
