@@ -98,8 +98,8 @@ $$
 | `42507` | `0xA60B` | `64` | Outdoor / refrigeration block status bitmask (`0` $\rightarrow$ `64` [`0x0040`] during standby/regulation phases). |
 | `42508` | `0xA60C` | `32768` | Outdoor / refrigeration block status bitmask (`0` $\rightarrow$ `32768` [`0x8000`] after mode switch, clears back to `0` later). |
 | `42515` | `0xA613` | `80` | Outdoor / refrigeration block dynamic value; `0` in pure Fan mode, ramps up to `42–80` during Auto/Cool operation and resets to `0` on pause. |
-| `42518` | `0xA616` | `1050` | Outdoor / refrigeration block dynamic telemetry value (observed stepping in increments of `10` between `1010` and `1080`). |
-| `42519` | `0xA617` | `1350` | Outdoor / refrigeration block dynamic telemetry value (observed stepping in increments of `10–20` between `1000` and `3530`). |
+| `42518` | `0xA616` | `1050` | **Outdoor ambient temperature** in `0.1 °C` with `+1000` offset: `T [°C] = (value - 1000) / 10` (scan `1050` = `5.0 °C`; observed stepping in increments of `10` between `1010` [`1.0 °C`] and `1080` [`8.0 °C`]). |
+| `42519` | `0xA617` | `1350` | **Inverter exhaust / discharge gas temperature** in `0.1 °C` with `+1000` offset: `T [°C] = (value - 1000) / 10` (scan `1350` = `35.0 °C`; observed `1000` [`0.0 °C`] at idle/start, rising to `1650` [`65.0 °C`] during active heating mode, and stepping in increments of `10–20` between `1000` and `3530` in logs). |
 | `42543` | `0xA62F` | `220` | Outdoor / refrigeration block sensor/telemetry value (observed between `207` and `222`, oscillating `±1` around `213–221`). |
 | `42544` | `0xA630` | `130` | Outdoor / refrigeration block dynamic value; `0` in pure Fan mode, steps in increments of `10` up to `130` during Auto/Cool operation. |
 
