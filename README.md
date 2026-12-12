@@ -55,6 +55,8 @@ $$
 | `514` | `0x0202` | `1` | **Target Operating Mode:** `1` = Cool, `2` = Dry, `3` = Fan, `4` = Heat, `5` = Auto |
 | `515` | `0x0203` | `200` | **Target Setpoint Temperature** scaled by 10 (e.g., `240` = `24.0 °C`, `200` = `20.0 °C`). |
 | `516` | `0x0204` | `2` | **Target fan speed:** `1` = Auto, `2` = Fan Speed 1, `3` = Fan Speed 2, `4` = Fan Speed 3, `5` = Fan Speed 4, `6` = Fan Speed 5 |
+| `517` | `0x0205` | `0` | **Up/down swinging:** `0` = Invalid, `1` = Off, `2` = On |
+| `518` | `0x0206` | `0` | **left/right swinging:** `0` = Invalid, `1` = Off, `2` = On |
 | `519` | `0x0207` | `1` | **Turbo mode:** `0` = Off, `1` = Turbo active (but only if register `516` = `6`) |
 | `520` | `0x0208` | `1` | **Silent mode:** `0` = Off, `1` = Silent active (but only when register `516` = `2`) |
 | `521` | `0x0209` | `1` | **AI Eco mode:** `0` = Off, `1` = On |
@@ -80,8 +82,11 @@ $$
 | `790` | `0x0316` | `800` | **Control / Fan RPM target value** (`0` in standby, `~800` in Stage 1 / base run, `870` in Stage 2, `900` in Stage 3, `940` in Stage 4 / Cool start, `1010` in Stage 5, `1120` in Stage 6, `1540` in Turbo; ramps down in steps of `20` when Turbo turns off). |
 | `791` | `0x0317` | `799` | **Control / Fan RPM actual feedback value**; ramps up on start (overshoots to `~1179`) and settles tightly around Register `790` (e.g., `798–801`). |
 | `792` | `0x0318` | `1215` | **Measured actual room/return temperature** in `0.1 °C` with a `+1000` offset: $T\ [^\circ\text{C}] = (\text{value} - 1000) / 10$ (e.g., `1215` = `21.5 °C`, `1216` = `21.6 °C`). Follows the **"I Feel / Follow Me"** setting: evaluates the remote control sensor when active, and the internal unit sensor otherwise. |
-| `794` | `0x031A` | `1209` | **Discharge / indoor coil temperature** in `0.1 °C` with `+1000` offset: $T\ [^\circ\text{C}] = (\text{value} - 1000) / 10$ (rose to `50.3 °C` during Heat, then cooled rapidly to `26.9 °C` in Fan mode). |
+| `794` | `0x031A` | `1209` | **Indoor Coil Temperature** in `0.1 °C` with `+1000` offset: $T\ [^\circ\text{C}] = (\text{value} - 1000) / 10$ (rose to `50.3 °C` during Heat, then cooled rapidly to `26.9 °C` in Fan mode). |
 | `796` | `0x031C` | `240` | *(Unmapped / observed static on scan)* |
+| `801` | `0x0321` | `-` | Total failure of the internal machine (1 = malfunction, 0 = normal). Found this error register explanation in a documentation for a other TCL AC Unit, not verified yet! |
+| `802` | `0x0322` | `-` | Internal unit fault bitmask (1 = malfunction, 0 = normal):<br>• `bit0`: Capacity DIP switch / dial code exception<br>• `bit1`: Reserved<br>• `bit2`: EEPROM communication failure<br>• `bit3–bit5`: Reserved<br>• `bit6`: Indoor coil / middle pipe temperature sensor failure<br>• `bit7`: Reserved<br>• `bit8`: Ambient temperature sensor failure<br>• `bit9`: Communication failure between internal and external unit<br>• `bit10–bit11`: Reserved<br>• `bit12`: Anti-freezing protection<br>• `bit13`: Reserved<br>• `bit14`: Water full fault<br>• `bit15`: Malfunction of the internal machine |
+
 
 ### Block 3: Outdoor / Refrigeration Telemetry (`42496` – `42544` / `0xA600` – `0xA630`)
 
